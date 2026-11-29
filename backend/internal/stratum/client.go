@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 	"net"
+	"strconv"
 	"sync"
 	"time"
 )
@@ -208,7 +209,7 @@ func (c *Client) SetAutoReconnect(enabled bool) {
 
 // Connect establishes a connection to the pool
 func (c *Client) Connect() error {
-	addr := fmt.Sprintf("%s:%d", c.poolURL, c.poolPort)
+	addr := net.JoinHostPort(c.poolURL, strconv.Itoa(c.poolPort))
 	dialer := net.Dialer{
 		Timeout:   30 * time.Second,
 		KeepAlive: 30 * time.Second,
